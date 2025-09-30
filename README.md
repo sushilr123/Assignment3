@@ -6,12 +6,12 @@ A React + Vite simulation of a secure, multi-phase tendering workflow inspired b
 
 ## 🧭 Project Overview
 
-| Topic | Details |
-| --- | --- |
-| **Purpose** | Demonstrate cryptographic commitment, phased bid reveal, and auditing inside a guided UI. |
-| **Tech Stack** | React 19, Vite 7, lucide-react icons, utility-first styling via the Tailwind CDN. |
+| Topic           | Details                                                                                     |
+| --------------- | ------------------------------------------------------------------------------------------- |
+| **Purpose**     | Demonstrate cryptographic commitment, phased bid reveal, and auditing inside a guided UI.   |
+| **Tech Stack**  | React 19, Vite 7, lucide-react icons, utility-first styling via the Tailwind CDN.           |
 | **Key Modules** | `CryptoUtils`, `BidManager`, `WorkflowManager`, `AuditLogger`, plus reusable UI components. |
-| **Phases** | Submission → Reveal → Winner announcement → Reset.
+| **Phases**      | Submission → Reveal → Winner announcement → Reset.                                          |
 
 ---
 
@@ -49,27 +49,34 @@ npm -v
 ## 🚀 Getting Started (Step-by-Step)
 
 1. **Install dependencies**
+
    ```powershell
    npm install
    ```
 
 2. **Run the development server**
+
    ```powershell
    npm run dev
    ```
+
    - Vite defaults to `http://localhost:5173`. If the port is busy, it auto-increments (5174, 5175, ...). Check the terminal output for the exact URL.
 
 3. **Open the app**
+
    - Visit the printed URL in your browser.
    - You should see the “Secure Tendering System” dashboard with Submission, Reveal, Audit log, and Information panels.
 
 4. **Build for production** (optional release artifact)
+
    ```powershell
    npm run build
    ```
+
    - Outputs optimized assets to `dist/`.
 
 5. **Preview the production build** (optional smoke test)
+
    ```powershell
    npm run preview
    ```
@@ -84,6 +91,7 @@ npm -v
 ## 🧩 How the Workflow Operates
 
 ### 1. Submission Phase
+
 - Vendors cycle in the order defined by `WorkflowManager.vendors`.
 - Each vendor enters:
   - Bid amount
@@ -93,6 +101,7 @@ npm -v
 - Once all vendors submit, the app transitions to the Reveal phase automatically.
 
 ### 2. Reveal Phase
+
 - The current vendor inputs the original amount and salt.
 - `BidManager.revealBid` verifies the hash via `CryptoUtils.verifyHash`.
   - ✅ On success: mark bid as revealed, log the amount, and move to the next vendor.
@@ -100,16 +109,19 @@ npm -v
 - After all vendors are verified, `BidManager.determineWinner` picks the lowest confirmed bid.
 
 ### 3. Winner Phase
+
 - Displays the winning vendor and amount using `WinnerPhase`.
 - `AuditLogger.logWinner` finalizes the audit trail.
 - A **Reset** button restores initial state, clearing bids and logs.
 
 ### 4. Audit Log
+
 - Lives in `AuditLog` component.
 - Receives structured entries (`{ timestamp, message }`).
 - Auto-scrolls through the entire tender lifecycle for transparent traceability.
 
 ### 5. Info Section
+
 - Shows security rationale, process summary, and production-hardening notes.
 
 ---
@@ -147,12 +159,12 @@ npm -v
 
 ## ❓ Troubleshooting
 
-| Symptom | Likely Cause | Fix |
-| --- | --- | --- |
-| Port already in use | Another dev server running | Stop the other server or let Vite auto-select the next port. |
-| “React is not defined” | Missing `import React` in component | Ensure each JSX file imports React (already addressed in repo). |
-| Audit log empty | Logger returning strings | Keep using the structured logger (`AuditLogger`) provided. |
-| Hash mismatch on reveal | Wrong amount or salt | Re-enter the original pair used during submission. |
+| Symptom                 | Likely Cause                        | Fix                                                             |
+| ----------------------- | ----------------------------------- | --------------------------------------------------------------- |
+| Port already in use     | Another dev server running          | Stop the other server or let Vite auto-select the next port.    |
+| “React is not defined”  | Missing `import React` in component | Ensure each JSX file imports React (already addressed in repo). |
+| Audit log empty         | Logger returning strings            | Keep using the structured logger (`AuditLogger`) provided.      |
+| Hash mismatch on reveal | Wrong amount or salt                | Re-enter the original pair used during submission.              |
 
 ---
 
